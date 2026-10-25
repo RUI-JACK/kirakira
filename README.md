@@ -2,7 +2,7 @@
 
 基于 [Predidit/Kazumi](https://github.com/Predidit/Kazumi) 的个人定制版本，使用 Flutter 开发。本仓库保留上游历史与 GPL-3.0 许可证；定制内容包括小王子主题、明暗模式、品牌图标，以及搜索、评论和更新通道修复。
 
-当前定制版本为 **2.3.12**。本项目独立于 Kazumi 上游，也不是弹弹play官方客户端。
+当前定制版本为 **2.3.13**。本项目独立于 Kazumi 上游，也不是弹弹play官方客户端。
 
 ![キラキラ Windows 首页](docs/screenshots/windows-home.jpg)
 
@@ -17,6 +17,12 @@
 - 应用更新只检查本仓库的 GitHub Releases，支持 Windows EXE / ZIP 和 Android ARM64 APK；保留独立的播放源规则更新与兼容性校验。
 
 更多改动见 [主题与构建说明](KIRAKIRA-THEME.md)、[更新通道说明](UPDATE-CHANNEL.md) 和 [评论、弹幕接口说明](COMMENTS-DANMAKU.md)。
+
+## 2.3.13 弹幕入口修复
+
+发行包的自建弹幕连接迁移到独立的 `danmaku.20061124.xyz` HTTPS 入口，修复旧域名解析缺失后弹幕无法加载的问题。接口令牌仍在仓库外配置，新版本需要覆盖安装或通过应用内检查更新获取。
+
+服务端已验证真实搜索、分集匹配和弹幕返回，以及无效令牌拒绝和管理接口隔离。此验证不保证所有作品、播放源或剧情时间轴均匹配。
 
 ## 弹幕接入说明
 
