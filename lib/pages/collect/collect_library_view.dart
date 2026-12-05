@@ -8,6 +8,7 @@ import 'package:kazumi/modules/collect/collect_layout.dart';
 import 'package:kazumi/modules/collect/collect_module.dart';
 import 'package:kazumi/modules/collect/collect_type.dart';
 import 'package:kazumi/pages/collect/collect_library_query.dart';
+import 'package:kazumi/theme/apple_design.dart';
 
 part 'collect_library_card.dart';
 part 'collect_library_controls.dart';
@@ -297,7 +298,21 @@ class _CollectLibraryViewState extends State<CollectLibraryView>
           ],
           elevation: const WidgetStatePropertyAll(0),
           backgroundColor: WidgetStatePropertyAll(
-              Theme.of(context).colorScheme.surfaceContainerLow),
+            AppleSurfaceStyles.cardFill(
+              Theme.of(context).colorScheme,
+              Theme.of(context).brightness,
+            ),
+          ),
+          side: WidgetStatePropertyAll(
+            BorderSide(
+              color: AppleSurfaceStyles.hairlineBorder(
+                Theme.of(context).colorScheme,
+                Theme.of(context).brightness,
+                highContrast: AppleMotion.highContrast(context),
+              ),
+              width: 0.9,
+            ),
+          ),
           padding: const WidgetStatePropertyAll(
               EdgeInsets.symmetric(horizontal: 16)),
           constraints: const BoxConstraints(minHeight: 48),

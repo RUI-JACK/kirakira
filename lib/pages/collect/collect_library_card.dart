@@ -178,31 +178,53 @@ class _CollectPosterCard extends StatelessWidget {
               ),
             );
 
-      return Material(
-        color: colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(compact ? 16 : 20),
-        clipBehavior: Clip.antiAlias,
-        child: Semantics(
-          button: true,
-          label: [
-            title,
-            type.label,
-            if (year != null) '$year 年',
-            if (hasRating) '${item.ratingScore.toStringAsFixed(1)} 分',
-          ].join('，'),
-          child: InkWell(
-            onTap: onOpen,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ExcludeSemantics(
-                  child: AspectRatio(
-                    aspectRatio: _coverRatio,
-                    child: _CollectCover(item: item),
-                  ),
+      final cardRadius = BorderRadius.circular(compact ? 16 : 20);
+      final brightness = theme.brightness;
+      final highContrast = AppleMotion.highContrast(context);
+      return AppleSpringPress(
+        pressedScale: 0.97,
+        hoverScale: 1.016,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppleSurfaceStyles.cardFill(colors, brightness),
+            borderRadius: cardRadius,
+            border: Border.all(
+              color: AppleSurfaceStyles.hairlineBorder(
+                colors,
+                brightness,
+                highContrast: highContrast,
+              ),
+              width: highContrast ? 1.1 : 0.8,
+            ),
+            boxShadow: AppleSurfaceStyles.cardShadow(brightness),
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            borderRadius: cardRadius,
+            clipBehavior: Clip.antiAlias,
+            child: Semantics(
+              button: true,
+              label: [
+                title,
+                type.label,
+                if (year != null) '$year 年',
+                if (hasRating) '${item.ratingScore.toStringAsFixed(1)} 分',
+              ].join('，'),
+              child: InkWell(
+                onTap: onOpen,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ExcludeSemantics(
+                      child: AspectRatio(
+                        aspectRatio: _coverRatio,
+                        child: _CollectCover(item: item),
+                      ),
+                    ),
+                    Expanded(child: footer),
+                  ],
                 ),
-                Expanded(child: footer),
-              ],
+              ),
             ),
           ),
         ),
@@ -238,11 +260,32 @@ class _CollectListTile extends StatelessWidget {
         '${item.ratingScore.toStringAsFixed(1)} 分',
     ];
 
-    return Material(
-      color: colors.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(24),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
+    final brightness = theme.brightness;
+    final highContrast = AppleMotion.highContrast(context);
+    final tileRadius = BorderRadius.circular(22);
+
+    return AppleSpringPress(
+      pressedScale: 0.982,
+      hoverScale: 1.008,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppleSurfaceStyles.cardFill(colors, brightness),
+          borderRadius: tileRadius,
+          border: Border.all(
+            color: AppleSurfaceStyles.hairlineBorder(
+              colors,
+              brightness,
+              highContrast: highContrast,
+            ),
+            width: highContrast ? 1.1 : 0.8,
+          ),
+          boxShadow: AppleSurfaceStyles.cardShadow(brightness),
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          borderRadius: tileRadius,
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
         children: [
           // Isolate menu focus and taps from card navigation.
           Positioned.fill(
@@ -324,6 +367,8 @@ class _CollectListTile extends StatelessWidget {
           ),
         ],
       ),
+    ),
+    ),
     );
   }
 }

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:kazumi/theme/apple_design.dart';
 
 BoxConstraints _adaptiveBottomSheetConstraints(
   BuildContext context, {
@@ -27,16 +28,12 @@ BoxConstraints _adaptiveBottomSheetConstraints(
   );
 }
 
-const ShapeBorder _materialSheetShape = RoundedRectangleBorder(
-  borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-);
-
 // Native route motion and the extra surface entrance spring are separate.
 const AnimationStyle _materialSheetAnimationStyle = AnimationStyle(
-  duration: Duration(milliseconds: 250),
-  reverseDuration: Duration(milliseconds: 200),
-  curve: Easing.legacyDecelerate,
-  reverseCurve: Easing.legacyDecelerate,
+  duration: Duration(milliseconds: 240),
+  reverseDuration: Duration(milliseconds: 190),
+  curve: Curves.easeOutCubic,
+  reverseCurve: Curves.easeInCubic,
 );
 
 Future<T?> showAdaptiveBottomSheet<T>({
@@ -97,17 +94,15 @@ class _MaterialSheetSurfaceState extends State<_MaterialSheetSurface>
       _started = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
-        _entrance.animateWith(SpringSimulation(
-          SpringDescription.withDampingRatio(
-            mass: 1,
-            stiffness: 380,
-            ratio: 0.8,
+        _entrance.animateWith(
+          SpringSimulation(
+            AppleMotion.sheetSpring,
+            0,
+            1,
+            0,
+            snapToEnd: false,
           ),
-          0,
-          1,
-          0,
-          snapToEnd: false,
-        ));
+        );
       });
     }
   }
@@ -122,43 +117,76 @@ class _MaterialSheetSurfaceState extends State<_MaterialSheetSurface>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final brightness = theme.brightness;
+    final highContrast = AppleMotion.highContrast(context);
+    final border = AppleSurfaceStyles.specularHighlight(
+      colors,
+      brightness,
+      highContrast: highContrast,
+    );
+    const radius = BorderRadius.vertical(top: Radius.circular(28));
 
-    final background = colors.surface;
-    final surface = Material(
-      color: background,
-      elevation: 0,
-      shape: _materialSheetShape,
-      clipBehavior: Clip.antiAlias,
-      child: Theme(
-        data: theme.copyWith(
-          scaffoldBackgroundColor: Colors.transparent,
+    final background = brightness == Brightness.dark
+        ? colors.surfaceContainerLow
+        : colors.surfaceContainerLowest;
+
+    final surface = AppleGlassSurface(
+      weight: AppleMaterialWeight.thick,
+      borderRadius: radius,
+      elevated: true,
+      border: Border(
+        top: BorderSide(color: border, width: highContrast ? 1.2 : 0.9),
+        left: BorderSide(
+          color: AppleSurfaceStyles.hairlineBorder(
+            colors,
+            brightness,
+            highContrast: highContrast,
+          ),
+          width: 0.7,
         ),
-        child: SafeArea(
-          top: false,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                label:
-                    MaterialLocalizations.of(context).modalBarrierDismissLabel,
-                onDismiss: () => Navigator.of(context).maybePop(),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: Center(
-                    child: Container(
-                      width: 32,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: colors.onSurfaceVariant.withValues(alpha: 0.4),
-                        borderRadius: BorderRadius.circular(2),
+        right: BorderSide(
+          color: AppleSurfaceStyles.hairlineBorder(
+            colors,
+            brightness,
+            highContrast: highContrast,
+          ),
+          width: 0.7,
+        ),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Theme(
+          data: theme.copyWith(scaffoldBackgroundColor: Colors.transparent),
+          child: SafeArea(
+            top: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  label: MaterialLocalizations.of(
+                    context,
+                  ).modalBarrierDismissLabel,
+                  onDismiss: () => Navigator.of(context).maybePop(),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    child: Center(
+                      child: Container(
+                        width: 38,
+                        height: 4.5,
+                        decoration: BoxDecoration(
+                          color: colors.onSurfaceVariant.withValues(
+                            alpha: 0.36,
+                          ),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              Flexible(child: widget.child),
-            ],
+                Flexible(child: widget.child),
+              ],
+            ),
           ),
         ),
       ),
@@ -174,13 +202,13 @@ class _MaterialSheetSurfaceState extends State<_MaterialSheetSurface>
           right: 0,
           bottom: -400,
           height: 450,
-          child: ColoredBox(color: background),
+          child: ColoredBox(color: background.withValues(alpha: 0.94)),
         ),
         AnimatedBuilder(
           animation: _entrance,
           child: surface,
           builder: (context, child) => Transform.translate(
-            offset: Offset(0, (1 - _entrance.value) * 200),
+            offset: Offset(0, (1 - _entrance.value) * 180),
             child: Opacity(
               opacity: _entrance.value.clamp(0.0, 1.0),
               child: child,

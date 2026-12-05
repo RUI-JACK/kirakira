@@ -3,6 +3,7 @@ import 'package:kazumi/bean/settings/settings_list.dart';
 import 'package:kazumi/bean/widget/content_section.dart';
 import 'package:kazumi/bean/widget/state_presentation.dart';
 import 'package:kazumi/modules/my/watch_stats.dart';
+import 'package:kazumi/theme/apple_design.dart';
 import 'package:material_new_shapes/material_new_shapes.dart';
 
 enum MyDestination {
@@ -240,11 +241,30 @@ class _WatchStatsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Material(
-      color: compact ? colors.primaryContainer : colors.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(compact ? 28 : 48),
-      child: Padding(
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final brightness = theme.brightness;
+    final radius = BorderRadius.circular(compact ? 26 : 34);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: compact
+            ? colors.primaryContainer
+            : AppleSurfaceStyles.cardFill(colors, brightness),
+        borderRadius: radius,
+        border: Border.all(
+          color: AppleSurfaceStyles.hairlineBorder(
+            colors,
+            brightness,
+            highContrast: AppleMotion.highContrast(context),
+          ),
+          width: 0.85,
+        ),
+        boxShadow: AppleSurfaceStyles.cardShadow(brightness),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: radius,
+        child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -316,6 +336,7 @@ class _WatchStatsPanel extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }
@@ -506,11 +527,27 @@ class _PreferencesPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Material(
-      color: colors.surfaceContainerLow,
-      borderRadius: _tileRadius,
-      child: Padding(
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final brightness = theme.brightness;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppleSurfaceStyles.cardFill(colors, brightness),
+        borderRadius: _tileRadius,
+        border: Border.all(
+          color: AppleSurfaceStyles.hairlineBorder(
+            colors,
+            brightness,
+            highContrast: AppleMotion.highContrast(context),
+          ),
+          width: 0.85,
+        ),
+        boxShadow: AppleSurfaceStyles.cardShadow(brightness),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: _tileRadius,
+        child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -537,6 +574,7 @@ class _PreferencesPanel extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 
@@ -714,23 +752,34 @@ class _ExpressiveActionState extends State<_ExpressiveAction> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final brightness = theme.brightness;
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
     final duration = reducedMotion
         ? Duration.zero
-        : Duration(milliseconds: _pressed ? 150 : 300);
+        : Duration(milliseconds: _pressed ? 140 : 240);
     return Semantics(
       button: true,
-      child: AnimatedScale(
-        scale: _pressed && !reducedMotion ? .97 : 1,
-        duration: duration,
-        curve: _pressed ? Curves.easeOutCubic : Curves.easeOutBack,
+      child: AppleSpringPress(
+        pressedScale: 0.97,
+        hoverScale: 1.012,
         child: AnimatedContainer(
           duration: duration,
           curve: Curves.easeOutCubic,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: widget.color,
-            borderRadius: _pressed ? BorderRadius.circular(16) : widget.radius,
+            borderRadius: _pressed ? BorderRadius.circular(18) : widget.radius,
+            border: Border.all(
+              color: AppleSurfaceStyles.hairlineBorder(
+                colors,
+                brightness,
+                highContrast: AppleMotion.highContrast(context),
+              ),
+              width: 0.8,
+            ),
+            boxShadow: AppleSurfaceStyles.cardShadow(brightness),
           ),
           child: Material(
             type: MaterialType.transparency,
@@ -745,16 +794,16 @@ class _ExpressiveActionState extends State<_ExpressiveAction> {
                   return widget.foreground.withValues(alpha: .12);
                 }
                 if (states.contains(WidgetState.hovered)) {
-                  return widget.foreground.withValues(alpha: .08);
+                  return widget.foreground.withValues(alpha: .07);
                 }
                 return null;
               }),
               child: IconTheme.merge(
                 data: IconThemeData(color: widget.foreground),
                 child: DefaultTextStyle.merge(
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: widget.foreground,
-                      ),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: widget.foreground,
+                  ),
                   child: widget.child,
                 ),
               ),

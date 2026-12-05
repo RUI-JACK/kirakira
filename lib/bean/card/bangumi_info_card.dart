@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:kazumi/bean/widget/collect_button.dart';
+import 'package:kazumi/theme/apple_design.dart';
 import 'package:kazumi/utils/constants.dart';
 import 'package:kazumi/modules/bangumi/bangumi_item.dart';
 import 'package:kazumi/bean/card/network_img_layer.dart';
@@ -143,17 +144,43 @@ class _BangumiInfoCardVState extends State<BangumiInfoCardV> {
                     child: LayoutBuilder(builder: (context, boxConstraints) {
                       final double maxWidth = boxConstraints.maxWidth;
                       final double maxHeight = boxConstraints.maxHeight;
-                      return Hero(
-                        transitionOnUserGestures: true,
-                        flightShuttleBuilder:
-                            NetworkImgLayer.heroFlightShuttleBuilder,
-                        tag: widget.bangumiItem.id,
-                        child: NetworkImgLayer(
-                          src: widget.bangumiItem.images['large'] ?? '',
-                          width: maxWidth,
-                          height: maxHeight,
-                          fadeInDuration: const Duration(milliseconds: 0),
-                          fadeOutDuration: const Duration(milliseconds: 0),
+                      final brightness = Theme.of(context).brightness;
+                      return DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(14),
+                          boxShadow: AppleSurfaceStyles.cardShadow(brightness),
+                        ),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Hero(
+                              transitionOnUserGestures: true,
+                              flightShuttleBuilder:
+                                  NetworkImgLayer.heroFlightShuttleBuilder,
+                              tag: widget.bangumiItem.id,
+                              child: NetworkImgLayer(
+                                src: widget.bangumiItem.images['large'] ?? '',
+                                width: maxWidth,
+                                height: maxHeight,
+                                borderRadius: BorderRadius.circular(14),
+                                fadeInDuration: const Duration(milliseconds: 0),
+                                fadeOutDuration: const Duration(milliseconds: 0),
+                              ),
+                            ),
+                            IgnorePointer(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: AppleSurfaceStyles.posterRim(
+                                      brightness,
+                                    ),
+                                    width: 0.8,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       );
                     }),
@@ -189,6 +216,9 @@ class _BangumiInfoCardVState extends State<BangumiInfoCardV> {
                                     style: TextStyle(
                                       fontSize: 20,
                                       fontWeight: FontWeight.bold,
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
                                       color:
                                           Theme.of(context).colorScheme.primary,
                                     ),
@@ -255,6 +285,9 @@ class _BangumiInfoCardVState extends State<BangumiInfoCardV> {
                                     style: TextStyle(
                                       fontSize: 20,
                                       fontWeight: FontWeight.bold,
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
                                       color:
                                           Theme.of(context).colorScheme.primary,
                                     ),

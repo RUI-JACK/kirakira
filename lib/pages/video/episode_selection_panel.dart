@@ -7,6 +7,7 @@ import 'package:scrollview_observer/scrollview_observer.dart';
 import 'package:kazumi/bean/widget/empty_state_widget.dart';
 import 'package:kazumi/modules/download/download_module.dart';
 import 'package:kazumi/modules/roads/road_module.dart';
+import 'package:kazumi/theme/apple_design.dart';
 
 final _sourceEpisodeNumber = RegExp(
   r'^(?:第\s*|(?:EP(?:ISODE)?|#)\s*[.:-]?\s*)?(\d+(?:\.\d+)?|[零〇一二三四五六七八九十百千两]+)(?=\s|[集话話:：._-]|$)',
@@ -633,6 +634,11 @@ class _EpisodeRowState extends State<_EpisodeRow>
                     bottom: Radius.circular(widget.last ? 20 : 4),
                   );
             final press = _press.value.clamp(0.0, 1.0);
+            final radius = BorderRadius.lerp(
+              restShape,
+              BorderRadius.circular(14),
+              press,
+            )!;
             return Padding(
               padding: EdgeInsets.only(bottom: widget.last ? 0 : 2),
               child: Material(
@@ -641,9 +647,20 @@ class _EpisodeRowState extends State<_EpisodeRow>
                     : const Duration(milliseconds: 200),
                 color: widget.selected
                     ? colors.primary
-                    : colors.surfaceContainerLow,
-                borderRadius: BorderRadius.lerp(
-                    restShape, BorderRadius.circular(12), press),
+                    : AppleSurfaceStyles.cardFill(colors, theme.brightness),
+                shape: RoundedRectangleBorder(
+                  borderRadius: radius,
+                  side: widget.selected
+                      ? BorderSide.none
+                      : BorderSide(
+                          color: AppleSurfaceStyles.hairlineBorder(
+                            colors,
+                            theme.brightness,
+                            highContrast: AppleMotion.highContrast(context),
+                          ),
+                          width: 0.75,
+                        ),
+                ),
                 clipBehavior: Clip.antiAlias,
                 child: child,
               ),

@@ -28,6 +28,14 @@ class _TimelineWeekSelector extends StatelessWidget {
         decoration: BoxDecoration(
           color: colors.surfaceContainerLow,
           borderRadius: BorderRadius.circular(28),
+          border: Border.all(
+            color: AppleSurfaceStyles.hairlineBorder(
+              colors,
+              theme.brightness,
+              highContrast: AppleMotion.highContrast(context),
+            ),
+            width: 0.8,
+          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(4),
@@ -39,6 +47,15 @@ class _TimelineWeekSelector extends StatelessWidget {
             indicator: BoxDecoration(
               color: colors.primary,
               borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: colors.primary.withValues(
+                    alpha: theme.brightness == Brightness.dark ? 0.30 : 0.22,
+                  ),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
+                ),
+              ],
             ),
             indicatorAnimation: TabIndicatorAnimation.elastic,
             labelColor: colors.onPrimary,
@@ -73,6 +90,9 @@ class _TimelineWeekSelector extends StatelessWidget {
                             style: TextStyle(
                               fontSize: theme.textTheme.labelSmall?.fontSize,
                               fontWeight: FontWeight.w500,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
                             ),
                           ),
                         ],

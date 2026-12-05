@@ -146,56 +146,101 @@ class _SearchResultCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final brightness = theme.brightness;
     final title = item.nameCn.isNotEmpty ? item.nameCn : item.name;
     final year = item.airDate.length >= 4 ? item.airDate.substring(0, 4) : '';
-    return Material(
-      type: MaterialType.transparency,
-      clipBehavior: Clip.antiAlias,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
+    return AppleSpringPress(
+      pressedScale: 0.968,
+      hoverScale: 1.018,
+      child: Material(
+        type: MaterialType.transparency,
+        clipBehavior: Clip.antiAlias,
+        borderRadius: BorderRadius.circular(18),
+        child: InkWell(
           onTap: () => context.pushNamed('/info/', arguments: item),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: AspectRatio(
-                  aspectRatio: coverAspectRatio,
-                  child: LayoutBuilder(
-                      builder: (_, constraints) => NetworkImgLayer(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: AppleSurfaceStyles.cardShadow(brightness),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: AspectRatio(
+                    aspectRatio: coverAspectRatio,
+                    child: LayoutBuilder(
+                      builder: (_, constraints) => Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          NetworkImgLayer(
                             src: item.images['large'] ??
                                 item.images['common'] ??
                                 '',
                             width: constraints.maxWidth,
                             height: constraints.maxHeight,
-                          )),
-                )),
-            const SizedBox(height: titleSpacing),
-            SizedBox(
+                          ),
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: AppleSurfaceStyles.posterRim(brightness),
+                                width: 0.8,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: titleSpacing),
+              SizedBox(
                 height: titleHeight,
                 child: Text(
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: titleStyle,
-                )),
-            const SizedBox(height: metadataSpacing),
-            Row(children: [
-              if (showRating && item.ratingScore > 0) ...[
-                Icon(Icons.star_rounded,
-                    size: ratingIconSize, color: theme.colorScheme.primary),
-                const SizedBox(width: 3),
-                Text(item.ratingScore.toStringAsFixed(1),
-                    style: theme.textTheme.labelMedium),
-                const SizedBox(width: 10),
-              ],
-              Expanded(
-                  child: Text(year,
+                ),
+              ),
+              const SizedBox(height: metadataSpacing),
+              Row(
+                children: [
+                  if (showRating && item.ratingScore > 0) ...[
+                    Icon(
+                      Icons.star_rounded,
+                      size: ratingIconSize,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 3),
+                    Text(
+                      item.ratingScore.toStringAsFixed(1),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                  ],
+                  Expanded(
+                    child: Text(
+                      year,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant))),
-            ]),
-          ])),
+                        color: theme.colorScheme.onSurfaceVariant,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

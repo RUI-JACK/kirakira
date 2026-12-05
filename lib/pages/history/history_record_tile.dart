@@ -4,6 +4,7 @@ import 'package:kazumi/bean/widget/kazumi_menu.dart';
 import 'package:kazumi/bean/widget/loading_indicator.dart';
 import 'package:kazumi/modules/collect/collect_type.dart';
 import 'package:kazumi/modules/history/history_module.dart';
+import 'package:kazumi/theme/apple_design.dart';
 
 class HistoryRecordTile extends StatelessWidget {
   const HistoryRecordTile({
@@ -76,11 +77,29 @@ class HistoryRecordTile extends StatelessWidget {
         child:
             Icon(Icons.delete_outline_rounded, color: colors.onErrorContainer),
       ),
-      child: Material(
-        color: colors.surfaceContainerLow,
-        borderRadius: borderRadius,
-        clipBehavior: Clip.antiAlias,
-        child: Stack(
+      child: AppleSpringPress(
+        pressedScale: 0.985,
+        hoverScale: 1.008,
+        enabled: !editing && !busy,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppleSurfaceStyles.cardFill(colors, theme.brightness),
+            borderRadius: borderRadius,
+            border: Border.all(
+              color: AppleSurfaceStyles.hairlineBorder(
+                colors,
+                theme.brightness,
+                highContrast: AppleMotion.highContrast(context),
+              ),
+              width: 0.8,
+            ),
+            boxShadow: AppleSurfaceStyles.cardShadow(theme.brightness),
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            borderRadius: borderRadius,
+            clipBehavior: Clip.antiAlias,
+            child: Stack(
           children: [
             // Keep menu focus outside the card's InkWell to prevent stuck highlights.
             Positioned.fill(
@@ -190,6 +209,8 @@ class HistoryRecordTile extends StatelessWidget {
             ),
           ],
         ),
+      ),
+      ),
       ),
     );
   }

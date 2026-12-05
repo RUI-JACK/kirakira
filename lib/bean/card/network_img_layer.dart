@@ -141,8 +141,8 @@ class NetworkImgLayer extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context)
             .colorScheme
-            .onInverseSurface
-            .withValues(alpha: 0.4),
+            .surfaceContainerHigh
+            .withValues(alpha: 0.55),
         borderRadius: _borderRadius,
       ),
       child: type == 'bg'

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:kazumi/bean/card/network_img_layer.dart';
 import 'package:kazumi/modules/bangumi/bangumi_item.dart';
+import 'package:kazumi/theme/apple_design.dart';
 
 class BangumiTimelineCard extends StatelessWidget {
   const BangumiTimelineCard({
@@ -68,30 +69,53 @@ class BangumiTimelineCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final brightness = theme.brightness;
+    final highContrast = AppleMotion.highContrast(context);
+    const radius = BorderRadius.all(Radius.circular(_cornerRadius));
+
     return Semantics(
       button: true,
-      child: Card(
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(_cornerRadius)),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox(
-            height:
-                heightFor(MediaQuery.textScalerOf(context), compact: compact),
-            child: Padding(
-              padding: const EdgeInsets.all(_contentPadding),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildCover(context),
-                  SizedBox(width: compact ? 12 : 16),
-                  Expanded(child: _buildDetails(context)),
-                ],
+      child: AppleSpringPress(
+        pressedScale: 0.975,
+        hoverScale: 1.012,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppleSurfaceStyles.cardFill(colors, brightness),
+            borderRadius: radius,
+            border: Border.all(
+              color: AppleSurfaceStyles.hairlineBorder(
+                colors,
+                brightness,
+                highContrast: highContrast,
+              ),
+              width: highContrast ? 1.1 : 0.8,
+            ),
+            boxShadow: AppleSurfaceStyles.cardShadow(brightness),
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            borderRadius: radius,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: SizedBox(
+                height: heightFor(
+                  MediaQuery.textScalerOf(context),
+                  compact: compact,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(_contentPadding),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildCover(context),
+                      SizedBox(width: compact ? 12 : 16),
+                      Expanded(child: _buildDetails(context)),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -232,6 +256,7 @@ class BangumiTimelineCard extends StatelessWidget {
                   style: labelStyle?.copyWith(
                     color: colors.onSecondaryContainer,
                     fontWeight: FontWeight.w700,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   )),
             ),
           ],

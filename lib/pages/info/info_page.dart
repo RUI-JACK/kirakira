@@ -23,6 +23,7 @@ import 'package:kazumi/plugins/plugins_controller.dart';
 import 'package:kazumi/services/logging/logger.dart';
 import 'package:kazumi/services/platform/desktop_window_config.dart';
 import 'package:kazumi/services/storage/storage.dart';
+import 'package:kazumi/theme/apple_design.dart';
 import 'package:kazumi/utils/device.dart';
 
 class InfoPage extends StatefulWidget {
@@ -360,7 +361,7 @@ class _InfoPageState extends State<InfoPage>
                     onPressed: () {
                       context.maybePop();
                     },
-                    icon: Icon(Icons.arrow_back),
+                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
                   ),
                 ),
                 actions: [
@@ -468,11 +469,24 @@ class _InfoPageState extends State<InfoPage>
           );
         }),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        tooltip: '开始观看',
-        onPressed: _startWatching,
-        label: const Text('开始观看'),
-        icon: const Icon(Icons.play_arrow_rounded),
+      floatingActionButton: AppleSpringPress(
+        pressedScale: 0.94,
+        hoverScale: 1.03,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            boxShadow: AppleSurfaceStyles.floatingShadow(
+              Theme.of(context).brightness,
+            ),
+          ),
+          child: FloatingActionButton.extended(
+            tooltip: '开始观看',
+            shape: const StadiumBorder(),
+            onPressed: _startWatching,
+            label: const Text('开始观看'),
+            icon: const Icon(Icons.play_arrow_rounded),
+          ),
+        ),
       ),
     );
   }

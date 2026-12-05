@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'package:kazumi/bean/widget/tonal_card.dart';
+import 'package:kazumi/theme/apple_design.dart';
 
 const double splitListOuterRadius = tonalCardRadius;
-const double splitListInnerRadius = 4;
-const double splitListRowGap = 4;
+const double splitListInnerRadius = 6;
+const double splitListRowGap = 3;
 
-const Duration splitListMotionDuration = Duration(milliseconds: 250);
-const Curve splitListMotionCurve = Curves.easeInOutCubic;
+const Duration splitListMotionDuration = Duration(milliseconds: 200);
+const Curve splitListMotionCurve = Curves.easeOutCubic;
 
 class SplitListRow extends StatefulWidget {
   const SplitListRow({
@@ -46,6 +47,8 @@ class _SplitListRowState extends State<SplitListRow> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final brightness = theme.brightness;
+    final highContrast = AppleMotion.highContrast(context);
     final child = widget.onTap == null
         ? widget.child
         : InkWell(
@@ -53,7 +56,7 @@ class _SplitListRowState extends State<SplitListRow> {
             onHighlightChanged: _reportPress,
             child: widget.child,
           );
-    // Animate color as well as shape; Material alone snaps color changes.
+    // Animate color and shape smoothly for immediate tactile feedback.
     return AnimatedContainer(
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
@@ -61,24 +64,42 @@ class _SplitListRowState extends State<SplitListRow> {
       curve: splitListMotionCurve,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
+        color: _pressed
+            ? (brightness == Brightness.dark
+                  ? colors.surfaceContainer
+                  : colors.surfaceContainerLow)
+            : AppleSurfaceStyles.cardFill(colors, brightness),
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(
-              _pressed ? widget.pressedRadius : widget.topRadius),
+            _pressed ? widget.pressedRadius : widget.topRadius,
+          ),
           bottom: Radius.circular(
-              _pressed ? widget.pressedRadius : widget.bottomRadius),
+            _pressed ? widget.pressedRadius : widget.bottomRadius,
+          ),
+        ),
+        border: Border.all(
+          color: AppleSurfaceStyles.hairlineBorder(
+            colors,
+            brightness,
+            highContrast: highContrast,
+          ),
+          width: highContrast ? 1.1 : 0.75,
         ),
       ),
       child: Material(
         type: MaterialType.transparency,
         child: ListTileTheme(
           data: theme.listTileTheme.copyWith(
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            titleTextStyle:
-                theme.textTheme.bodyLarge?.copyWith(color: colors.onSurface),
-            subtitleTextStyle: theme.textTheme.bodyMedium
-                ?.copyWith(color: colors.onSurfaceVariant),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 4,
+            ),
+            titleTextStyle: theme.textTheme.bodyLarge?.copyWith(
+              color: colors.onSurface,
+            ),
+            subtitleTextStyle: theme.textTheme.bodyMedium?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
           ),
           child: _SplitRowScope(onPressChanged: _reportPress, child: child),
         ),
@@ -117,8 +138,9 @@ class SplitListGroup extends StatelessWidget {
           if (i > 0) const SizedBox(height: splitListRowGap),
           SplitListRow(
             topRadius: i == 0 ? outerRadius : splitListInnerRadius,
-            bottomRadius:
-                i == children.length - 1 ? outerRadius : splitListInnerRadius,
+            bottomRadius: i == children.length - 1
+                ? outerRadius
+                : splitListInnerRadius,
             pressedRadius: outerRadius,
             child: children[i],
           ),

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:kazumi/bean/widget/embedded_native_control_area.dart';
 import 'package:kazumi/services/platform/desktop_window_config.dart';
+import 'package:kazumi/theme/apple_design.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:kazumi/utils/device.dart';
 
@@ -28,6 +29,9 @@ class SysAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final desktop = isDesktop();
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final transparent = backgroundColor == Colors.transparent;
     final appBarActions = <Widget>[...?actions];
     if (desktop) {
       if (!DesktopWindowConfig.showWindowButton) {
@@ -40,7 +44,7 @@ class SysAppBar extends StatelessWidget implements PreferredSizeWidget {
         ((ModalRoute.of(context)?.impliesAppBarDismissal ?? false)
             ? IconButton(
                 onPressed: () => context.maybePop(),
-                icon: const Icon(Icons.arrow_back),
+                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
               )
             : null);
 
@@ -49,6 +53,24 @@ class SysAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: AppBar(
         toolbarHeight: preferredSize.height,
         scrolledUnderElevation: 0.0,
+        surfaceTintColor: Colors.transparent,
+        flexibleSpace: transparent
+            ? null
+            : AppleGlassSurface(
+                weight: AppleMaterialWeight.regular,
+                tint: backgroundColor?.withValues(alpha: 0.84),
+                border: Border(
+                  bottom: BorderSide(
+                    color: AppleSurfaceStyles.hairlineBorder(
+                      colors,
+                      theme.brightness,
+                      highContrast: AppleMotion.highContrast(context),
+                    ),
+                    width: 0.7,
+                  ),
+                ),
+                child: const SizedBox.expand(),
+              ),
         title: title != null
             ? EmbeddedNativeControlArea(
                 requireOffset: needTopOffset,
@@ -68,12 +90,11 @@ class SysAppBar extends StatelessWidget implements PreferredSizeWidget {
                 child: appBarLeading,
               )
             : null,
-        backgroundColor: backgroundColor,
+        backgroundColor: transparent ? Colors.transparent : Colors.transparent,
         automaticallyImplyLeading: false,
         systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
-          statusBarIconBrightness:
-              Theme.of(context).brightness == Brightness.light
+          statusBarIconBrightness: theme.brightness == Brightness.light
               ? Brightness.dark
               : Brightness.light,
           systemNavigationBarColor: Colors.transparent,

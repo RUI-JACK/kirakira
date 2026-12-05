@@ -30,13 +30,20 @@ ThemeData buildKazumiTheme({
 }
 
 ThemeData oledDarkTheme(ThemeData defaultDarkTheme) {
-  return defaultDarkTheme.copyWith(
+  final oled = defaultDarkTheme.copyWith(
     scaffoldBackgroundColor: Colors.black,
+    canvasColor: Colors.black,
     colorScheme: defaultDarkTheme.colorScheme.copyWith(
       onPrimary: Colors.black,
       onSecondary: Colors.black,
       surface: Colors.black,
       onSurface: Colors.white,
+      surfaceContainerLowest: const Color(0xFF0A0D14),
+      surfaceContainerLow: const Color(0xFF101521),
+      surfaceContainer: const Color(0xFF151C2B),
+      surfaceContainerHigh: const Color(0xFF1C2538),
+      surfaceContainerHighest: const Color(0xFF243047),
     ),
   );
+  return styleLittlePrinceTheme(oled);
 }

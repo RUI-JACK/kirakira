@@ -2,7 +2,7 @@
 
 基于 [Predidit/Kazumi](https://github.com/Predidit/Kazumi) 的个人定制版本，使用 Flutter 开发。本仓库保留上游历史与 GPL-3.0 许可证；定制内容包括小王子主题、明暗模式、品牌图标，以及搜索、评论和更新通道修复。
 
-当前定制版本为 **2.3.13**。本项目独立于 Kazumi 上游，也不是弹弹play官方客户端。
+当前定制版本为 **2.3.14**。本项目独立于 Kazumi 上游，也不是弹弹play官方客户端。
 
 ![キラキラ Windows 首页](docs/screenshots/windows-home.jpg)
 
@@ -17,6 +17,15 @@
 - 应用更新只检查本仓库的 GitHub Releases，支持 Windows EXE / ZIP 和 Android ARM64 APK；保留独立的播放源规则更新与兼容性校验。
 
 更多改动见 [主题与构建说明](KIRAKIRA-THEME.md)、[更新通道说明](UPDATE-CHANNEL.md) 和 [评论、弹幕接口说明](COMMENTS-DANMAKU.md)。
+
+## 2.3.14 Apple 流体毛玻璃界面升级
+
+仅升级前端视觉与交互质感，不改动播放、弹幕、搜索、收藏、同步、下载或更新通道等任何功能逻辑：
+
+- 保留小王子浅色插画与深色星空氛围，优化明暗与 OLED 层级对比度、细高光描边（hairline border）与多层环境阴影。
+- 引入可中断物理弹簧按压反馈（pointer-down 即时响应与桌面悬浮轻抬）以及 Apple 光学排版字距与行高层级。
+- 升级桌面侧栏导航、移动端底部栏、顶栏与底部弹窗为半透明毛玻璃层次，支持高对比度与减弱动态效果（reduced motion）无障碍回退。
+- 统一推荐海报卡片、时间表、追番库、详情页、搜索框、个人中心、历史记录、设置侧栏与选集条目的视觉工艺。
 
 ## 2.3.13 弹幕入口修复
 

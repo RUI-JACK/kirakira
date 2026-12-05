@@ -15,6 +15,7 @@ import 'package:kazumi/bean/widget/state_presentation.dart';
 import 'package:kazumi/modules/bangumi/bangumi_item.dart';
 import 'package:kazumi/pages/search/search_controller.dart';
 import 'package:kazumi/services/storage/storage.dart';
+import 'package:kazumi/theme/apple_design.dart';
 import 'package:kazumi/utils/constants.dart';
 import 'package:kazumi/utils/date_time.dart';
 import 'package:kazumi/utils/search_parser.dart';
@@ -133,37 +134,59 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Widget _searchField() {
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final brightness = theme.brightness;
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: _input,
-      builder: (context, value, child) => SearchBar(
-        controller: _input,
-        focusNode: _inputFocus,
-        hintText: '搜索番剧名称',
-        textInputAction: TextInputAction.search,
-        constraints: const BoxConstraints(minHeight: 64),
-        elevation: const WidgetStatePropertyAll(0),
-        backgroundColor: WidgetStatePropertyAll(colors.surfaceContainerHigh),
-        padding:
-            const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8)),
-        leading: IconButton(
-          tooltip: '搜索',
-          onPressed: () => _submit(_input.text),
-          icon: const Icon(Icons.search_rounded),
+      builder: (context, value, child) => DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(999),
+          boxShadow: AppleSurfaceStyles.cardShadow(brightness),
         ),
-        trailing: [
-          if (value.text.isNotEmpty || _hasSearched)
-            IconButton(
+        child: SearchBar(
+          controller: _input,
+          focusNode: _inputFocus,
+          hintText: '搜索番剧名称',
+          textInputAction: TextInputAction.search,
+          constraints: const BoxConstraints(minHeight: 58),
+          elevation: const WidgetStatePropertyAll(0),
+          backgroundColor: WidgetStatePropertyAll(
+            AppleSurfaceStyles.elevatedCardFill(colors, brightness),
+          ),
+          side: WidgetStatePropertyAll(
+            BorderSide(
+              color: AppleSurfaceStyles.hairlineBorder(
+                colors,
+                brightness,
+                highContrast: AppleMotion.highContrast(context),
+              ),
+              width: 0.9,
+            ),
+          ),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: 10),
+          ),
+          leading: IconButton(
+            tooltip: '搜索',
+            onPressed: () => _submit(_input.text),
+            icon: const Icon(Icons.search_rounded),
+          ),
+          trailing: [
+            if (value.text.isNotEmpty || _hasSearched)
+              IconButton(
                 tooltip: '清空搜索',
                 onPressed: _clearSearch,
-                icon: const Icon(Icons.close_rounded)),
-          IconButton(
-            tooltip: '以图搜番',
-            onPressed: _imageSearch,
-            icon: const Icon(Icons.image_search_rounded),
-          ),
-        ],
-        onSubmitted: _submit,
+                icon: const Icon(Icons.close_rounded),
+              ),
+            IconButton(
+              tooltip: '以图搜番',
+              onPressed: _imageSearch,
+              icon: const Icon(Icons.image_search_rounded),
+            ),
+          ],
+          onSubmitted: _submit,
+        ),
       ),
     );
   }

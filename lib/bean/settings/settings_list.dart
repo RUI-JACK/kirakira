@@ -183,7 +183,13 @@ class SettingsCategoryTile extends StatelessWidget {
               height: 36,
               decoration: BoxDecoration(
                 color: colorScheme.secondaryContainer,
-                shape: BoxShape.circle,
+                borderRadius: BorderRadius.circular(11),
+                border: Border.all(
+                  color: colorScheme.onSecondaryContainer.withValues(
+                    alpha: 0.08,
+                  ),
+                  width: 0.7,
+                ),
               ),
               child: Icon(
                 icon,
