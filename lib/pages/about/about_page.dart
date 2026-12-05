@@ -130,7 +130,10 @@ class _ProjectHeader extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Text('基于 Kazumi 的开源番剧应用 · 小王子星光主题', style: theme.textTheme.bodyLarge),
+          Text(
+            '基于 Kazumi 的开源番剧应用 · 小王子星光 × Apple 流体毛玻璃界面',
+            style: theme.textTheme.bodyLarge,
+          ),
           const SizedBox(height: 20),
           Wrap(
             spacing: 8,
